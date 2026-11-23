@@ -333,6 +333,14 @@ function Panel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // the mascot's eyes listen while a session is open (html[data-d10s="live"])
+  useEffect(() => {
+    const root = document.documentElement;
+    if (status === 'connected') root.dataset.d10s = 'live';
+    else delete root.dataset.d10s;
+    return () => { delete root.dataset.d10s; };
+  }, [status]);
+
   const connected = status === 'connected';
   const shownErr = err ?? (status === 'error' ? message : null);
   const barLabel = connected ? (mode === 'voice' ? 'live' : 'chat') : status === 'connecting' ? '…' : 'online';

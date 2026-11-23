@@ -180,6 +180,7 @@ textarea:focus-visible {
 .d10s-sphere {
   position: relative; flex: none;
   width: 128px; height: 128px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  font-size: 128px; /* the face inside is sized in em: 1em = the diameter */
   background: radial-gradient(circle at 34% 28%, #c95a69 0%, #9a2238 30%, #6b1124 62%, #2c070f 100%);
   box-shadow: inset -9px -13px 26px rgba(0, 0, 0, 0.45), 0 20px 26px -14px rgba(0, 0, 0, 0.75);
   transform: scale(calc(1 + var(--d10s-vol, 0) * 0.07));
@@ -196,9 +197,39 @@ textarea:focus-visible {
 .d10s-sphere:focus-visible { outline-offset: 8px; border-radius: 50%; }
 @keyframes sphere-breathe { 0%, 100% { scale: 1; } 50% { scale: 1.022; } }
 @keyframes sphere-light { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(5px, 4px); } }
+/* D10S's face: anime eyes and cheeks. Sizes in em of the sphere's diameter,
+   so the same face fits the hero sphere and the corner seal. --gx/--gy (the
+   gaze) come from Mascot.astro; the voice comes in as --d10s-vol. */
+.mface {
+  position: absolute; left: 50%; top: 46%; width: 0; height: 0; z-index: 2; pointer-events: none;
+  transform: translate(var(--gx, 0px), var(--gy, 0px));
+  transition: transform 260ms var(--ease-sig);
+}
+.meye {
+  position: absolute; width: 0.163em; height: 0.2065em; margin: -0.103em 0 0 -0.0815em; border-radius: 50%;
+  background: radial-gradient(circle at 50% 60%, #3a0a14 0%, #1a0408 70%);
+  box-shadow: 0 0 0 0.011em rgba(250, 243, 232, 0.9);
+  transition: transform 110ms ease-out;
+}
+.meye::before, .meye::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
+.meye::before { width: 0.06em; height: 0.06em; left: 0.033em; top: 0.038em; }
+.meye::after { width: 0.027em; height: 0.027em; right: 0.038em; bottom: 0.049em; opacity: 0.9; }
+.meye.l { left: -0.13em; }
+.meye.r { left: 0.13em; }
+.mblush {
+  position: absolute; top: 0.12em; width: 0.12em; height: 0.054em; border-radius: 50%;
+  background: rgba(255, 170, 182, 0.45); filter: blur(0.011em);
+}
+.mblush.l { left: -0.272em; }
+.mblush.r { left: 0.152em; }
+/* in a session: wide open while listening, narrowed by the voice while speaking */
+html[data-d10s="live"] .meye { transform: scale(1.08, calc(1.08 - var(--d10s-vol, 0) * 0.45)); }
+/* after the rule above on purpose: a blink wins over it */
+html [data-mascot].is-blink .meye { transform: scaleY(0.08); }
+
 @media (min-width: 1024px) {
   .d10s-sphere {
-    width: 184px; height: 184px;
+    width: 184px; height: 184px; font-size: 184px;
     box-shadow: inset -13px -19px 36px rgba(0, 0, 0, 0.45), 0 26px 32px -17px rgba(0, 0, 0, 0.75);
   }
 }
@@ -552,7 +583,7 @@ body.d10s-docked #back-to-top { opacity: 0 !important; pointer-events: none; }
 .d10s-seal .seal-dot { fill: var(--color-accent-txt); opacity: 0.75; }
 .d10s-dock:hover .d10s-seal text, .d10s-dock:focus-visible .d10s-seal text { opacity: 1; }
 .d10s-dock-orb {
-  grid-area: 1 / 1; width: 52px; height: 52px; border-radius: 50%;
+  position: relative; grid-area: 1 / 1; width: 52px; height: 52px; border-radius: 50%; font-size: 52px;
   display: flex; align-items: center; justify-content: center;
   background: radial-gradient(circle at 34% 28%, #c95a69 0%, #9a2238 30%, #6b1124 62%, #2c070f 100%);
   box-shadow: inset -4px -6px 12px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -583,7 +614,7 @@ body.d10s-docked #back-to-top { opacity: 0 !important; pointer-events: none; }
      mush. By then the red sphere IS the agent. */
   .d10s-seal { display: none; }
   .d10s-dock { right: 14px; bottom: 14px; width: 60px; height: 60px; }
-  .d10s-dock-orb { width: 48px; height: 48px; }
+  .d10s-dock-orb { width: 48px; height: 48px; font-size: 48px; }
   .d10s-wrap.is-docked { right: 12px; left: 12px; bottom: 12px; width: auto; }
   .d10s-wrap .chat-scroll { max-height: 116px; }
   /* back-to-top is redundant on a phone: the brand mark already goes to the top */
@@ -596,6 +627,7 @@ body.d10s-docked #back-to-top { opacity: 0 !important; pointer-events: none; }
   .parallax-lines > use { animation: none; }
   .d10s-sphere, .d10s-sphere::after, .d10s-live { animation: none; }
   .d10s-sphere { transform: none; transition: none; }
+  .mface, .meye { transition: none; }
   .d10s-wrap.is-docked > .d10s { animation: none; }
   .d10s-dock { transition: opacity var(--dur-med) linear; }
   .d10s-dock:hover .d10s-dock-orb, .call-play:hover { transform: none; }

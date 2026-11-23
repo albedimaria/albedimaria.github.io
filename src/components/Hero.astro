@@ -1,4 +1,5 @@
 ---
+import MascotFace from './MascotFace.astro';
 import { copy, BOOK_URL, type Lang } from '../i18n/content';
 
 interface Props {
@@ -36,7 +37,7 @@ const catHref = ['#voice', '#automations', '#sites'];
     </div>
 
     <div class="relative flex flex-col items-center gap-5 text-center lg:gap-6">
-      <button type="button" class="d10s-sphere" data-d10s-trigger="open" aria-label={t.sphere}></button>
+      <button type="button" class="d10s-sphere" data-d10s-trigger="open" data-mascot aria-label={t.sphere}><MascotFace /></button>
 
       <p class="hidden font-display text-[26px] leading-[1.25] text-text lg:block">
         <em class="font-[420] italic text-accent-txt">D10S</em>{t.d10sLine}

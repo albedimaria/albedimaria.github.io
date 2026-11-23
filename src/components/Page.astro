@@ -10,6 +10,7 @@ import Contact from './Contact.astro';
 import BackToTop from './BackToTop.astro';
 import D10SDock from './D10SDock.astro';
 import D10SPanel from './D10SPanel.astro';
+import Mascot from './Mascot.astro';
 import { copy, d10sShell, type Lang } from '../i18n/content';
 
 interface Props {
@@ -41,4 +42,5 @@ const { lang } = Astro.props;
     <D10SDock lang={lang} />
   </nav>
   <D10SPanel lang={lang} />
+  <Mascot />
 </Layout>
