@@ -25,6 +25,7 @@
 ## Sites and platforms
 - [Beat Store](https://ffinnico.netlify.app): a producer's online store, client work, designed with Laura Zanchetta and built from her Figma file (Next.js, TypeScript, Supabase, Stripe). Delivered; launches on the producer's domain in early 2027.
 - [Alex Bartok Music](https://alexbartokmusic.com): a musician's broken website rebuilt from scratch, with a paid client area.
+- [Bijoux](https://bijouxfilms.com): the arthouse listings of 74 cinemas in 10 cities, commissioned and art-directed by Simone Marcucci, built by me end to end (Next.js on Cloudflare Workers, Neon Postgres, Resend).
 - [filoconduttore](https://filoconduttore.it): my tutoring notes as a study site, with a voice agent that gives oral tests.
 
 ## Research

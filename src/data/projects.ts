@@ -64,6 +64,11 @@ export const projects: Project[] = [
     cover: '/images/filoconduttore.webp',
     links: [{ label: 'visit site', href: 'https://filoconduttore.it' }],
   },
+  {
+    id: 'bijoux',
+    cover: '/images/bijoux.webp', coverRatio: 1600 / 900,
+    links: [{ label: 'visit site', href: 'https://bijouxfilms.com' }],
+  },
 
   // more
   {
