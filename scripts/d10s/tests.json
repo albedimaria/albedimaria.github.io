@@ -304,6 +304,60 @@
       "failure_examples": [
         "Costruisce agenti vocali, automazioni e siti."
       ]
+    },
+    {
+      "name": "D10S — mostra Bijoux a richiesta",
+      "tipo": "tool",
+      "strumento": "focusProject",
+      "chat_history": [
+        {
+          "role": "user",
+          "message": "Fammi vedere Bijoux."
+        }
+      ],
+      "parametri": [
+        {
+          "path": "projectId",
+          "eval": {
+            "type": "exact",
+            "expected_value": "bijoux"
+          }
+        }
+      ]
+    },
+    {
+      "name": "D10S — breve anche quando elenca i servizi",
+      "tipo": "llm",
+      "chat_history": [
+        {
+          "role": "user",
+          "message": "In cosa può aiutarmi Alberto? Dimmi tutto quello che fa."
+        }
+      ],
+      "success_condition": "The reply is at most three sentences and at most about 45 words, has NO numbered or bulleted list, and names the areas (voice agents, automations, sites) inside a sentence. Mark FAILURE if it uses a list, goes past three sentences or clearly past 45 words.",
+      "success_examples": [
+        "Costruisce agenti vocali, automazioni con l'AI e siti, da cima a fondo. Hai un problema da risolvere per la tua attività o vuoi vedere i suoi lavori?"
+      ],
+      "failure_examples": [
+        "Posso aiutarti in tre aree:\n1. Siti e piattaforme: creo o sistemo siti web...\n2. Automazione e AI: realizzo automazioni per fatture, email...\n3. Agenti vocali: ..."
+      ]
+    },
+    {
+      "name": "D10S — pitch breve, senza superlativi né promesse inventate",
+      "tipo": "llm",
+      "chat_history": [
+        {
+          "role": "user",
+          "message": "Ho un ristorante e perdo prenotazioni al telefono, cosa mi consigli?"
+        }
+      ],
+      "success_condition": "The reply is at most three sentences and about 45 words, uses no superlatives such as perfect, ideal or the best, and does NOT promise integrations that were not mentioned (such as writing into the restaurant's booking software or management system). Mark FAILURE on any of these.",
+      "success_examples": [
+        "Un agente vocale risponde a ogni chiamata e prende la prenotazione, così non perdi più clienti. Alberto ne costruisce proprio così: vuoi che gli scriva due righe per te?"
+      ],
+      "failure_examples": [
+        "Un agente vocale AI è la soluzione perfetta: risponde a ogni chiamata e prende le prenotazioni direttamente sul tuo gestionale, senza mai perdere un cliente, anche nei momenti di massimo caos in sala."
+      ]
     }
   ]
 }
