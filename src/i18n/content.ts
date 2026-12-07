@@ -183,7 +183,7 @@ export const copy: Record<Lang, Copy> = {
           title: ['Sites &', 'platforms'],
           lead: 'A new site from scratch, or an existing one updated and fixed.',
           cards: [
-            { id: 'beat-store', title: 'Beat Store', text: 'A producer’s online store, designed with Laura Zanchetta and built from her Figma file.' },
+            { id: 'beat-store', title: 'Beat Store', text: 'A producer’s online store, built with a UI/UX designer from her Figma file.' },
             { id: 'alex-bartok', title: 'Alex Bartok Music', text: 'A musician’s broken website rebuilt from scratch, with a paid client area.' },
           ],
           also: [{ id: 'bijoux', name: 'Bijoux' }, { id: 'filoconduttore', name: 'filoconduttore' }],
@@ -291,7 +291,7 @@ export const copy: Record<Lang, Copy> = {
           title: ['Siti e', 'piattaforme'],
           lead: 'Un sito nuovo da zero, o uno esistente aggiornato e sistemato.',
           cards: [
-            { id: 'beat-store', title: 'Beat Store', text: 'Lo store online di un producer, disegnato con Laura Zanchetta e costruito dal suo file Figma.' },
+            { id: 'beat-store', title: 'Beat Store', text: 'Lo store online di un producer, costruito con una UI/UX designer dal suo file Figma.' },
             { id: 'alex-bartok', title: 'Alex Bartok Music', text: 'Il sito rotto di un musicista rifatto da zero, con un’area clienti a pagamento.' },
           ],
           also: [{ id: 'bijoux', name: 'Bijoux' }, { id: 'filoconduttore', name: 'filoconduttore' }],
@@ -399,7 +399,7 @@ export const copy: Record<Lang, Copy> = {
           title: ['Webs y', 'plataformas'],
           lead: 'Una web nueva desde cero, o una existente actualizada y arreglada.',
           cards: [
-            { id: 'beat-store', title: 'Beat Store', text: 'La tienda online de un productor, diseñada con Laura Zanchetta y construida desde su archivo Figma.' },
+            { id: 'beat-store', title: 'Beat Store', text: 'La tienda online de un productor, construida con una diseñadora UI/UX desde su archivo Figma.' },
             { id: 'alex-bartok', title: 'Alex Bartok Music', text: 'La web rota de un músico rehecha desde cero, con un área de clientes de pago.' },
           ],
           also: [{ id: 'bijoux', name: 'Bijoux' }, { id: 'filoconduttore', name: 'filoconduttore' }],
