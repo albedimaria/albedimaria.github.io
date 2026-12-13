@@ -8,12 +8,15 @@ import { seo, ogLocale, localizedHome, copy, type Lang } from '../i18n/content';
 
 interface Props {
   lang?: Lang;
+  path?: string;
 }
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', path = '' } = Astro.props;
+// path below each language's home, e.g. 'privacy/' (empty = the home itself)
+const at = (l: Lang) => `${site}${localizedHome[l]}${path}`;
 
 const site = 'https://albertodimaria.com';
 const { title, description } = seo[lang];
-const canonical = `${site}${localizedHome[lang]}`;
+const canonical = at(lang);
 const skipText = copy[lang].skip;
 ---
 
@@ -40,10 +43,10 @@ const skipText = copy[lang].skip;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={`${site}/og.png`} />
-    <link rel="alternate" hreflang="en" href={`${site}/`} />
-    <link rel="alternate" hreflang="es" href={`${site}/es/`} />
-    <link rel="alternate" hreflang="it" href={`${site}/it/`} />
-    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    <link rel="alternate" hreflang="en" href={at('en')} />
+    <link rel="alternate" hreflang="es" href={at('es')} />
+    <link rel="alternate" hreflang="it" href={at('it')} />
+    <link rel="alternate" hreflang="x-default" href={at('en')} />
     <!-- States that wait for a script (the hero wave) only apply when JS runs -->
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>

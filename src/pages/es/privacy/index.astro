@@ -1,0 +1,18 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Nav from '../../../components/Nav.astro';
+import Privacy from '../../../components/Privacy.astro';
+import { copy } from '../../../i18n/content';
+const lang = 'es';
+---
+
+<Layout lang={lang} path="privacy/">
+  <Nav lang={lang} />
+  <Privacy lang={lang} />
+  <footer class="border-t border-bone/10 bg-ink">
+    <div class="wrap flex flex-wrap items-center justify-between gap-2 py-7 text-[15px] text-text-dim">
+      <span>© 2026 Alberto Di Maria · {copy[lang].vat}</span>
+      <span>{copy[lang].footer}</span>
+    </div>
+  </footer>
+</Layout>

@@ -1,0 +1,87 @@
+---
+import { localizedHome, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// Privacy notice (GDPR art. 13). One controller, three kinds of data: the
+// contact form, the D10S conversations, two technical keys in the browser.
+const T: Record<Lang, { title: string; updated: string; back: string; sections: { h: string; p: string[] }[] }> = {
+  en: {
+    title: 'Privacy',
+    updated: 'Last updated: 13 December 2026',
+    back: 'Back to the site',
+    sections: [
+      { h: 'Who is responsible', p: ['The controller of the data collected on this site is Alberto Di Maria, sole proprietorship, VAT number IT04882190277. For any question about your data, write to ing.albertodimaria@gmail.com.'] },
+      { h: 'Contact form', p: [
+        'When you send the form I receive your name, your email address and your message. I use them only to answer you and, if we work together, for that work.',
+        'The form is delivered by Web3Forms, which forwards the message to my email inbox. The legal basis is your request (art. 6.1.b GDPR). I keep the messages as long as needed for the conversation and for any work that follows.',
+      ] },
+      { h: 'D10S, the voice agent', p: [
+        'D10S starts only when you open it. If you talk to it, your browser asks for the microphone; if you write, it receives your text. The conversation is processed by ElevenLabs, which provides the voice agent, and its text is kept for 30 days, then deleted. Audio recordings are not kept.',
+        'I use the conversations to answer you and to improve D10S. The legal basis is your choice to start it (art. 6.1.a GDPR). Do not share sensitive data with it.',
+      ] },
+      { h: 'Data in your browser', p: ['The site uses no profiling or analytics cookies. It keeps two technical values in your browser: how many D10S sessions you opened today, to cap their number, and the scroll position when you switch language. They never leave your device.'] },
+      { h: 'Hosting and providers', p: ['The site is hosted on GitHub Pages, which may record technical data such as your IP address to deliver the pages. Some providers (GitHub, Web3Forms, ElevenLabs) may process data outside the European Union, under the safeguards provided by the GDPR.'] },
+      { h: 'Your rights', p: ['You can ask to access, correct or delete your data, to restrict or object to its processing, and to receive it in a portable format. You can withdraw your consent at any time. You can also lodge a complaint with your data protection authority; in Italy it is the Garante per la protezione dei dati personali.'] },
+    ],
+  },
+  it: {
+    title: 'Privacy',
+    updated: 'Ultimo aggiornamento: 13 dicembre 2026',
+    back: 'Torna al sito',
+    sections: [
+      { h: 'Titolare del trattamento', p: ['Il titolare dei dati raccolti su questo sito è Alberto Di Maria, ditta individuale, P.IVA 04882190277. Per qualsiasi domanda sui tuoi dati scrivi a ing.albertodimaria@gmail.com.'] },
+      { h: 'Modulo di contatto', p: [
+        'Quando invii il modulo ricevo il tuo nome, il tuo indirizzo email e il tuo messaggio. Li utilizzo solo per risponderti e, se lavoriamo insieme, per quel lavoro.',
+        'Il modulo è gestito da Web3Forms, che inoltra il messaggio alla mia casella email. La base giuridica è la tua richiesta (art. 6.1.b GDPR). Conservo i messaggi per il tempo necessario alla conversazione e all’eventuale lavoro che ne segue.',
+      ] },
+      { h: 'D10S, l’agente vocale', p: [
+        'D10S si avvia solo quando lo apri. Se gli parli, il browser chiede l’accesso al microfono; se gli scrivi, riceve il tuo testo. La conversazione è trattata da ElevenLabs, che fornisce l’agente vocale, e il testo viene conservato per 30 giorni e poi cancellato. Le registrazioni audio non vengono conservate.',
+        'Utilizzo le conversazioni per risponderti e per migliorare D10S. La base giuridica è la tua scelta di avviarlo (art. 6.1.a GDPR). Non condividere con lui dati sensibili.',
+      ] },
+      { h: 'Dati nel tuo browser', p: ['Il sito non usa cookie di profilazione né di analisi. Conserva nel browser due valori tecnici: quante sessioni di D10S hai aperto oggi, per limitarne il numero, e la posizione della pagina quando cambi lingua. Non escono dal tuo dispositivo.'] },
+      { h: 'Hosting e fornitori', p: ['Il sito è ospitato su GitHub Pages, che può registrare dati tecnici come l’indirizzo IP per consegnare le pagine. Alcuni fornitori (GitHub, Web3Forms, ElevenLabs) possono trattare dati fuori dall’Unione europea, con le garanzie previste dal GDPR.'] },
+      { h: 'I tuoi diritti', p: ['Puoi chiedere l’accesso, la rettifica o la cancellazione dei tuoi dati, la limitazione del trattamento o l’opposizione, e la portabilità. Puoi revocare il consenso in qualsiasi momento. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali.'] },
+    ],
+  },
+  es: {
+    title: 'Privacidad',
+    updated: 'Última actualización: 13 de diciembre de 2026',
+    back: 'Volver al sitio',
+    sections: [
+      { h: 'Responsable del tratamiento', p: ['El responsable de los datos recogidos en este sitio es Alberto Di Maria, empresario individual, NIF-IVA IT04882190277. Para cualquier pregunta sobre tus datos, escribe a ing.albertodimaria@gmail.com.'] },
+      { h: 'Formulario de contacto', p: [
+        'Cuando envías el formulario recibo tu nombre, tu dirección de email y tu mensaje. Los utilizo solo para responderte y, si trabajamos juntos, para ese trabajo.',
+        'El formulario lo gestiona Web3Forms, que reenvía el mensaje a mi buzón de correo. La base jurídica es tu solicitud (art. 6.1.b RGPD). Conservo los mensajes el tiempo necesario para la conversación y para el trabajo que pueda seguir.',
+      ] },
+      { h: 'D10S, el agente de voz', p: [
+        'D10S se inicia solo cuando lo abres. Si le hablas, el navegador pide acceso al micrófono; si le escribes, recibe tu texto. La conversación la trata ElevenLabs, que proporciona el agente de voz, y el texto se conserva durante 30 días y luego se elimina. Las grabaciones de audio no se conservan.',
+        'Utilizo las conversaciones para responderte y para mejorar D10S. La base jurídica es tu decisión de iniciarlo (art. 6.1.a RGPD). No compartas con él datos sensibles.',
+      ] },
+      { h: 'Datos en tu navegador', p: ['El sitio no usa cookies de perfilado ni de análisis. Guarda en el navegador dos valores técnicos: cuántas sesiones de D10S abriste hoy, para limitar su número, y la posición de la página cuando cambias de idioma. No salen de tu dispositivo.'] },
+      { h: 'Alojamiento y proveedores', p: ['El sitio está alojado en GitHub Pages, que puede registrar datos técnicos como la dirección IP para entregar las páginas. Algunos proveedores (GitHub, Web3Forms, ElevenLabs) pueden tratar datos fuera de la Unión Europea, con las garantías previstas por el RGPD.'] },
+      { h: 'Tus derechos', p: ['Puedes solicitar el acceso, la rectificación o la supresión de tus datos, la limitación del tratamiento o la oposición, y la portabilidad. Puedes retirar tu consentimiento en cualquier momento. También puedes presentar una reclamación ante la autoridad de protección de datos de tu país.'] },
+    ],
+  },
+};
+const t = T[lang];
+---
+
+<main id="top" class="bg-ink">
+  <div class="wrap py-16 lg:py-24">
+    <article class="max-w-[720px]">
+      <h1 class="font-display text-[clamp(44px,11vw,72px)] font-[550] leading-none tracking-[-0.015em] text-bone">{t.title}</h1>
+      <p class="mt-5 text-[15px] text-text-dim">{t.updated}</p>
+      {t.sections.map((s) => (
+        <section class="mt-12">
+          <h2 class="font-display text-[clamp(24px,6vw,30px)] font-[550] leading-[1.2] text-bone">{s.h}</h2>
+          {s.p.map((p) => <p class="mt-4 text-[17px] leading-[1.65] text-text-muted">{p}</p>)}
+        </section>
+      ))}
+      <a href={localizedHome[lang]} class="mt-14 inline-flex min-h-11 items-center text-[17px] text-bone underline underline-offset-4">{t.back}</a>
+    </article>
+  </div>
+</main>

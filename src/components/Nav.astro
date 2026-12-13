@@ -8,10 +8,13 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang].nav;
 
+// on a page other than the home (privacy), the anchors go back to the home
+const onHome = Astro.url.pathname === localizedHome[lang];
+const base = onHome ? '' : localizedHome[lang];
 const navItems = [
-  { href: '#work', label: t.work },
-  { href: '#training', label: t.agencies },
-  { href: '#about', label: t.about },
+  { href: `${base}#work`, label: t.work },
+  { href: `${base}#training`, label: t.agencies },
+  { href: `${base}#about`, label: t.about },
 ];
 ---
 
@@ -19,7 +22,7 @@ const navItems = [
   <nav class="wrap relative flex h-[76px] items-center gap-4" aria-label="Primary">
     <div class="flex items-center gap-2">
       <BrandMark />
-      <a href="#top" class="flex h-11 items-center font-display text-[18px] font-[550] text-bone">Alberto Di Maria</a>
+      <a href={onHome ? '#top' : localizedHome[lang]} class="flex h-11 items-center font-display text-[18px] font-[550] text-bone">Alberto Di Maria</a>
     </div>
 
     <!-- desktop nav — centered on the page, independent of the side widths -->
@@ -45,7 +48,7 @@ const navItems = [
           ))}
         </ul>
       </div>
-      <a href={BOOK_URL} class="btn-primary">{t.book}</a>
+      <a href={`${base}${BOOK_URL}`} class="btn-primary">{t.book}</a>
     </div>
 
     <button id="menu-btn" type="button" class="-mr-2.5 ml-auto flex h-11 w-11 items-center justify-center text-bone lg:hidden" aria-label={t.menuOpen} aria-expanded="false" aria-controls="mobile-menu">
@@ -72,7 +75,7 @@ const navItems = [
         <li><a href={i.href} class="inline-block py-1">{i.label}</a></li>
       ))}
     </ul>
-    <a href={BOOK_URL} class="btn-primary btn-lg self-start">{t.book}</a>
+    <a href={`${base}${BOOK_URL}`} class="btn-primary btn-lg self-start">{t.book}</a>
     <div class="flex gap-2 border-t border-bone/10 pt-6 text-[17px]">
       {langs.map((l) => (
         <a href={localizedHome[l]} data-lang-link class:list={['flex h-11 min-w-11 items-center justify-center px-2', l === lang ? 'text-bone' : 'text-text-muted']} aria-current={l === lang ? 'true' : undefined}>

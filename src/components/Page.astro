@@ -11,7 +11,7 @@ import BackToTop from './BackToTop.astro';
 import D10SDock from './D10SDock.astro';
 import D10SPanel from './D10SPanel.astro';
 import Mascot from './Mascot.astro';
-import { copy, d10sShell, type Lang } from '../i18n/content';
+import { copy, d10sShell, localizedHome, type Lang } from '../i18n/content';
 
 interface Props {
   lang: Lang;
@@ -32,7 +32,7 @@ const { lang } = Astro.props;
 
   <footer class="border-t border-bone/10 bg-ink">
     <div class="wrap flex flex-wrap items-center justify-between gap-2 py-7 text-[15px] text-text-dim">
-      <span>© 2026 Alberto Di Maria · {copy[lang].vat}</span>
+      <span>© 2026 Alberto Di Maria · {copy[lang].vat} · <a href={`${localizedHome[lang]}privacy/`} class="underline underline-offset-4 hover:text-bone">{copy[lang].privacy}</a></span>
       <span>{copy[lang].footer}</span>
     </div>
   </footer>

@@ -16,16 +16,16 @@ export const BOOK_URL = '#contact';
 
 export const seo: Record<Lang, { title: string; description: string }> = {
   en: {
-    title: 'Alberto Di Maria — AI Product Engineer',
-    description: 'Voice agents, AI automations, sites and platforms. I build AI products end-to-end.',
+    title: 'Alberto Di Maria — Full-Stack Developer',
+    description: 'Full-stack web apps and platforms with AI features, for clients and as my own products, and one-to-one training on building with AI.',
   },
   it: {
-    title: 'Alberto Di Maria — AI Product Engineer',
-    description: 'Voice agent, automazioni AI, siti e piattaforme. Costruisco prodotti AI end-to-end.',
+    title: 'Alberto Di Maria — Full-Stack Developer',
+    description: 'Web app e piattaforme full-stack con funzioni AI, per clienti e come prodotti miei, e formazione uno a uno per costruire con l’AI.',
   },
   es: {
-    title: 'Alberto Di Maria — AI Product Engineer',
-    description: 'Agentes de voz, automatizaciones con IA, webs y plataformas. Construyo productos de IA end-to-end.',
+    title: 'Alberto Di Maria — Full-Stack Developer',
+    description: 'Aplicaciones web y plataformas full-stack con funciones de IA, para clientes y como productos propios, y formación uno a uno para construir con IA.',
   },
 };
 
@@ -119,6 +119,8 @@ interface Copy {
   footer: string;
   /** VAT number of the sole proprietorship, as each country writes it */
   vat: string;
+  privacy: string;
+  privacyNote: string;
 }
 
 export const copy: Record<Lang, Copy> = {
@@ -231,6 +233,8 @@ export const copy: Record<Lang, Copy> = {
     },
     footer: 'Remote, US hours',
     vat: 'VAT IT04882190277',
+    privacy: 'Privacy',
+    privacyNote: 'By sending the form you agree to the processing described in the privacy notice.',
   },
 
   it: {
@@ -342,6 +346,8 @@ export const copy: Record<Lang, Copy> = {
     },
     footer: 'Da remoto, orari USA',
     vat: 'P.IVA 04882190277',
+    privacy: 'Privacy',
+    privacyNote: 'Inviando il modulo accetti il trattamento descritto nell’informativa privacy.',
   },
 
   es: {
@@ -453,6 +459,8 @@ export const copy: Record<Lang, Copy> = {
     },
     footer: 'En remoto, horario de EE. UU.',
     vat: 'NIF-IVA IT04882190277',
+    privacy: 'Privacidad',
+    privacyNote: 'Al enviar el formulario aceptas el tratamiento descrito en el aviso de privacidad.',
   },
 };
 

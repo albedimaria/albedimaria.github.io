@@ -1,32 +1,35 @@
 # Alberto Di Maria
 
-> AI Product Engineer, freelance, working remotely on US hours. I build AI products end-to-end: voice agents, AI automations, sites and platforms. This file is a machine-readable summary of my portfolio at https://albertodimaria.com.
+> Full-stack developer, Python and TypeScript, who builds AI features. Freelance, working remotely on US hours. I build web apps and platforms for clients, build and run my own products, and give one-to-one training on building with AI. This file is a machine-readable summary of my portfolio at https://albertodimaria.com.
 
 ## About
-- Role: AI Product Engineer
-- What I build: voice agents, AI automations, sites and platforms
+- Role: Full-Stack Developer · Python, TypeScript · AI features
 - Background: MSc in Music and Acoustic Engineering, Politecnico di Milano; audio developer at Anecoica Studio, Berlin
-- Strengths: voice agents (ElevenLabs Agents, Twilio, Supabase), agentic tool-calling and RAG, full-stack products (Next.js, Supabase, Stripe), Python automation, audio and ML (PyTorch, TensorFlow, Essentia)
+- Strengths: full-stack products (Next.js, React, TypeScript, Supabase, Postgres, Stripe, Cloudflare), Python and FastAPI, LLM tool-calling and agents, voice agents (ElevenLabs Agents, Twilio), tests and CI
 - Languages: Italian, English, Spanish
 - Site available in English (/), Spanish (/es/) and Italian (/it/)
 
-## Voice agents
-- [Phone agent for a dance school](https://dance-voice-agent-dashboard.vercel.app): recognises the caller, books, cancels and reschedules. Runs on ElevenLabs Agents with its tools as Postgres functions. Answers in about 0.9 seconds. A recorded test call with transcript and timings is on the home page.
-- Shy Order: takes a booking in the browser, then phones the restaurant itself and holds the whole conversation (ElevenLabs, Twilio, FastAPI).
-- Collaudio: an automated tester that phones a voice agent and checks what it said against the database.
-- Parlando: a voice-first language tutor for English and Spanish; Android app, backend and dashboard; private beta.
-
-## AI automations
-- [Company Brain](https://company-brain-alberto.onrender.com): an agent that answers questions on a company's real data, with exact figures. Hackathon, Top 10 of 80+.
-- Zero to HubSpot: 15 years of CRM data migrated in 35 seconds. Italian Hackathon League national final, Top 25.
-- Beat Agent: publishes a producer's beats to the store, straight from a folder.
-- Invoice Agent: invoices, emails and bookings for my tutoring work.
-
-## Sites and platforms
-- [Beat Store](https://ffinnico.netlify.app): a producer's online store, client work, built with a UI/UX designer from her Figma file (Next.js, TypeScript, Supabase, Stripe). Delivered; launches on the producer's domain in early 2027.
+## Client work
+- [Beat Store](https://ffinnico.netlify.app): a producer's online store, built with a UI/UX designer from her Figma file (Next.js, TypeScript, Supabase, Stripe). Delivered; launches on the producer's domain in early 2027.
+- [Bijoux](https://bijouxfilms.com): the arthouse listings of 190+ cinemas in 23 cities, commissioned and art-directed by Simone Marcucci, built by me end to end (Next.js on Cloudflare Workers, Neon Postgres, Resend).
 - [Alex Bartok Music](https://alexbartokmusic.com): a musician's broken website rebuilt from scratch, with a paid client area.
-- [Bijoux](https://bijouxfilms.com): the arthouse listings of 74 cinemas in 10 cities, commissioned and art-directed by Simone Marcucci, built by me end to end (Next.js on Cloudflare Workers, Neon Postgres, Resend).
-- [filoconduttore](https://filoconduttore.it): my tutoring notes as a study site, with a voice agent that gives oral tests.
+- [Grammelot](https://grammelot-one.vercel.app): the theatre listings of Milan, same commission as Bijoux.
+
+## My products
+- [filoconduttore](https://filoconduttore.it): my tutoring notes as a study site with 130+ lessons, with a voice agent that gives oral tests.
+- [Shannon](https://sito-ai.ing-albertodimaria.workers.dev): a guided path for people who do not program to build with AI, and my one-to-one training.
+- Parlando: a voice-first language tutor for English and Spanish; Android app, backend and dashboard; in beta.
+
+## AI and voice
+- [Phone agent for a dance school](https://dance-voice-agent-dashboard.vercel.app): recognises the caller, books, cancels and reschedules. Answers in about 0.9 seconds. A recorded test call with transcript and timings is on the home page.
+- [Company Brain](https://company-brain-alberto.onrender.com): an agent that answers questions on a company's real data, with exact figures. Hackathon, Top 10 of 80+.
+- Shy Order: takes a booking in the browser, then phones the restaurant itself and holds the whole conversation.
+- Collaudio: an automated tester that phones a voice agent and checks what it said against the database.
+- Zero to HubSpot: 15 years of CRM data migrated in 35 seconds. Italian Hackathon League national final, Top 25.
+- Beat Agent and Invoice Agent: automations for the Beat Store and for my tutoring work.
+
+## Training
+- One-to-one training on building with AI, for professionals who do not program. The first call is free.
 
 ## Research
 - Geometry in Music (MSc thesis): from audio analysis to music generation; hands-on evaluation of generative models.
@@ -39,3 +42,4 @@
 - Portfolio: https://albertodimaria.com
 - CV (PDF): https://albertodimaria.com/cv.pdf
 - GitHub: https://github.com/albedimaria
+- Privacy: https://albertodimaria.com/privacy/
