@@ -9,23 +9,25 @@ const t = copy[lang].agencies;
 const book = copy[lang].nav.book;
 ---
 
-<!-- Training, one to one. The call to action is a tile as tall as the text
-     beside it: the one thing to press in this band. -->
-<section id="training" class="bg-ink">
-  <div class="wrap grid gap-y-8 py-16 lg:grid-cols-3 lg:items-stretch lg:gap-x-12 lg:py-[88px]">
-    <div class="flex flex-col gap-5 lg:col-span-2 lg:justify-between">
-      <p class="text-[20px] text-accent-txt">{t.label}</p>
-      <div class="flex flex-col gap-5">
-        <h2 class="font-display text-[clamp(36px,9.5vw,64px)] font-[550] leading-[1.03] tracking-[-0.012em] text-bone lg:max-w-[13ch]">{t.title}</h2>
-        <p class="font-display text-[clamp(22px,6vw,28px)] leading-[1.2] text-text-muted">{t.line}</p>
+<!-- Training, one to one. The whole band is the call to action: one oxblood
+     block across the page, on the same three columns as the rest. -->
+<section id="training">
+  <a href={BOOK_URL} class="train-band">
+    <div class="wrap grid gap-y-9 lg:grid-cols-3 lg:items-center lg:gap-x-12">
+      <div class="flex flex-col gap-5 lg:col-span-2">
+        <p class="text-[20px] text-bone/75">{t.label}</p>
+        <h2 class="font-display text-[clamp(38px,10vw,64px)] font-[550] leading-[1.02] tracking-[-0.012em] text-bone [text-wrap:balance]">{t.title}</h2>
+        <p class="font-display text-[clamp(22px,6vw,28px)] leading-[1.2] text-bone/80">{t.line}</p>
+      </div>
+      <div class="train-go">
+        <span class="train-go-text">
+          <span class="train-go-title">{book}</span>
+          <span class="train-go-sub">{t.free}</span>
+        </span>
+        <span class="train-go-circle" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+        </span>
       </div>
     </div>
-    <a href={BOOK_URL} class="cta-tile">
-      <svg class="cta-tile-arw" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
-      <span class="cta-tile-text">
-        <span class="cta-tile-title">{book}</span>
-        <span class="cta-tile-sub">{t.free}</span>
-      </span>
-    </a>
-  </div>
+  </a>
 </section>
