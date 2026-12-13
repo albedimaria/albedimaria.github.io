@@ -430,6 +430,25 @@ a.blk-card:hover .blk-cover { border-color: color-mix(in srgb, var(--color-bone)
   .blk[open]::details-content, .about-list[open]::details-content { block-size: auto; }
 }
 
+/* The big call to action: a square tile, the oxblood of the buttons at the
+   size of a card. */
+.cta-tile {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  min-height: 200px; padding: 24px 26px 26px; border-radius: var(--radius-card);
+  color: var(--color-bone); text-decoration: none;
+  background: linear-gradient(160deg, #8a1730 0%, #6b1124 55%, #4a0b18 100%);
+  border: 1px solid color-mix(in srgb, var(--color-bone) 22%, transparent);
+  transition: border-color var(--dur-fast) var(--ease-sig), transform var(--dur-med) var(--ease-sig), box-shadow var(--dur-med) var(--ease-sig);
+}
+.cta-tile:hover { border-color: color-mix(in srgb, var(--color-bone) 45%, transparent); transform: translateY(-3px); box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.7); }
+.cta-tile-arw { align-self: flex-end; transition: transform var(--dur-med) var(--ease-sig); }
+.cta-tile:hover .cta-tile-arw { transform: translate(4px, -4px); }
+.cta-tile-text { display: flex; flex-direction: column; gap: 8px; }
+.cta-tile-title { font-family: var(--font-display); font-weight: 550; font-size: clamp(34px, 9vw, 46px); line-height: 1; letter-spacing: -0.012em; }
+.cta-tile-sub { font-size: 17px; color: color-mix(in srgb, var(--color-bone) 82%, transparent); }
+@media (min-width: 1024px) { .cta-tile { aspect-ratio: 1 / 1; min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .cta-tile, .cta-tile-arw { transition: none; } .cta-tile:hover, .cta-tile:hover .cta-tile-arw { transform: none; } }
+
 /* ============================================================
    About
    ============================================================ */

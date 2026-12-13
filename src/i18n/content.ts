@@ -88,11 +88,11 @@ interface Copy {
     whole: string;
   };
   blocks: { label: string; alsoLabel: string; moreLabel: string; items: Block[] };
-  agencies: { label: string; title: string; line: string };
+  agencies: { label: string; title: string; line: string; free: string };
   about: {
     title: string;
     lead: string;
-    body: [string, string];
+    body: string[];
     facts: { label: string; value: string }[];
     cv: string;
     photoAlt: string;
@@ -117,6 +117,8 @@ interface Copy {
     errMessage: string;
   };
   footer: string;
+  /** VAT number of the sole proprietorship, as each country writes it */
+  vat: string;
 }
 
 export const copy: Record<Lang, Copy> = {
@@ -133,7 +135,7 @@ export const copy: Record<Lang, Copy> = {
       d10sLineMobile: ['Talk or write to ', ', my voice agent.'],
       cats: ['Client work', 'My products', 'AI & voice'],
       cueTop: 'Scroll',
-      cue: 'Hear a real call',
+      cue: 'See the work',
     },
     call: {
       quote: '“The Thursday in two weeks, not this one.”',
@@ -164,7 +166,7 @@ export const copy: Record<Lang, Copy> = {
           lead: 'Web apps and platforms built for clients.',
           cards: [
             { id: 'beat-store', title: 'Beat Store', text: 'A producer’s online store, built with a UI/UX designer from her Figma file.' },
-            { id: 'bijoux', title: 'Bijoux', text: 'The arthouse listings of 74 cinemas in 10 cities.' },
+            { id: 'bijoux', title: 'Bijoux', text: 'The arthouse listings of 190+ cinemas in 23 cities.' },
           ],
           also: [{ id: 'alex-bartok', name: 'Alex Bartok Music' }, { id: 'grammelot', name: 'Grammelot' }],
         },
@@ -173,10 +175,10 @@ export const copy: Record<Lang, Copy> = {
           title: ['My', 'products'],
           lead: 'Products I built and run on my own.',
           cards: [
-            { id: 'parlando', title: 'Parlando', text: 'A voice-first language tutor for English and Spanish, in beta.' },
             { id: 'filoconduttore', title: 'filoconduttore', text: 'My tutoring notes as a study site with 130+ lessons.' },
+            { id: 'shannon', title: 'Shannon', text: 'A guided path for people who do not program to build with AI.' },
           ],
-          also: [{ id: 'shannon', name: 'Shannon' }],
+          also: [{ id: 'parlando', name: 'Parlando' }],
         },
         {
           id: 'ai',
@@ -190,13 +192,15 @@ export const copy: Record<Lang, Copy> = {
         },
       ],
     },
-    agencies: { label: 'Training', title: 'One-to-one training on building with AI.', line: 'For professionals who do not program.' },
+    agencies: { label: 'Training', title: 'One-to-one training on building with AI.', line: 'For professionals who do not program.', free: 'The first call is free.' },
     about: {
       title: 'About',
-      lead: 'I trained as an audio engineer, and voice is the area I keep coming back to.',
+      lead: 'I am a full-stack developer with a background in audio engineering.',
       body: [
-        'I studied Music and Acoustic Engineering at Politecnico di Milano, then worked on generative models and music analysis at Anecoica Studio in Berlin. Over the last two years I have built AI products end-to-end: phone agents, automations and sites for clients.',
-        'Testing a voice agent by hand meant making calls after every change. So I built a tester that calls the agent itself and checks what it said against the database. I also teach: more than 30 university students in computer science and electronics.',
+        'I studied Music and Acoustic Engineering at Politecnico di Milano, then worked on generative models and music analysis at Anecoica Studio in Berlin.',
+        'Since 2026 I have built web apps and platforms for clients: an online store for a music producer, a musician’s website with a paid client area and a platform for arthouse cinema listings.',
+        'I also build and run my own products, and I add AI features where they solve a problem: voice agents, agents that answer on company data and automations.',
+        'I teach as well: more than 30 university students in computer science and electronics, and one-to-one training for professionals who want to build with AI.',
       ],
       facts: [
         { label: 'Languages', value: 'Italian, English, Spanish' },
@@ -226,6 +230,7 @@ export const copy: Record<Lang, Copy> = {
       errMessage: 'A line or two?',
     },
     footer: 'Remote, US hours',
+    vat: 'VAT IT04882190277',
   },
 
   it: {
@@ -241,7 +246,7 @@ export const copy: Record<Lang, Copy> = {
       d10sLineMobile: ['Parla o scrivi a ', ', il mio agente vocale.'],
       cats: ['Lavori per clienti', 'Prodotti miei', 'AI e voce'],
       cueTop: 'Scorri',
-      cue: 'Ascolta una chiamata vera',
+      cue: 'Guarda i lavori',
     },
     call: {
       quote: '«Il giovedì fra due settimane, non questo giovedì.»',
@@ -272,7 +277,7 @@ export const copy: Record<Lang, Copy> = {
           lead: 'Web app e piattaforme costruite per clienti.',
           cards: [
             { id: 'beat-store', title: 'Beat Store', text: 'Lo store online di un producer, costruito con una UI/UX designer dal suo file Figma.' },
-            { id: 'bijoux', title: 'Bijoux', text: 'La programmazione d’essai di 74 sale in 10 città.' },
+            { id: 'bijoux', title: 'Bijoux', text: 'La programmazione d’essai di oltre 190 sale in 23 città.' },
           ],
           also: [{ id: 'alex-bartok', name: 'Alex Bartok Music' }, { id: 'grammelot', name: 'Grammelot' }],
         },
@@ -281,10 +286,10 @@ export const copy: Record<Lang, Copy> = {
           title: ['Prodotti', 'miei'],
           lead: 'Prodotti che ho costruito e che gestisco da solo.',
           cards: [
-            { id: 'parlando', title: 'Parlando', text: 'Un tutor di lingue a voce per inglese e spagnolo, in beta.' },
             { id: 'filoconduttore', title: 'filoconduttore', text: 'I miei appunti di ripetizioni in un sito di studio con oltre 130 lezioni.' },
+            { id: 'shannon', title: 'Shannon', text: 'Un percorso per chi non programma e vuole costruire con l’AI.' },
           ],
-          also: [{ id: 'shannon', name: 'Shannon' }],
+          also: [{ id: 'parlando', name: 'Parlando' }],
         },
         {
           id: 'ai',
@@ -298,13 +303,15 @@ export const copy: Record<Lang, Copy> = {
         },
       ],
     },
-    agencies: { label: 'Formazione', title: 'Formazione uno a uno per costruire con l’AI.', line: 'Per professionisti che non programmano.' },
+    agencies: { label: 'Formazione', title: 'Formazione uno a uno per costruire con l’AI.', line: 'Per professionisti che non programmano.', free: 'La prima call è gratuita.' },
     about: {
       title: 'Chi sono',
-      lead: 'Mi sono formato come ingegnere del suono, e la voce è l’area a cui torno sempre.',
+      lead: 'Sono uno sviluppatore full-stack con una formazione da ingegnere del suono.',
       body: [
-        'Ho studiato Music and Acoustic Engineering al Politecnico di Milano, poi ho lavorato su modelli generativi e analisi musicale ad Anecoica Studio, a Berlino. Negli ultimi due anni ho costruito prodotti AI end-to-end: agenti telefonici, automazioni e siti per clienti.',
-        'Testare un voice agent a mano voleva dire fare chiamate dopo ogni modifica. Così ho costruito un tester che chiama lui l’agente e confronta quello che ha detto con il database. Insegno anche: più di 30 studenti universitari in informatica ed elettronica.',
+        'Ho studiato Music and Acoustic Engineering al Politecnico di Milano, poi ho lavorato su modelli generativi e analisi musicale ad Anecoica Studio, a Berlino.',
+        'Dal 2026 costruisco web app e piattaforme per clienti: lo store online di un producer, il sito di un musicista con un’area clienti a pagamento e una piattaforma per la programmazione delle sale d’essai.',
+        'Costruisco e gestisco anche prodotti miei, e aggiungo funzioni AI dove risolvono un problema: voice agent, agenti che rispondono sui dati di un’azienda e automazioni.',
+        'Insegno anche: più di 30 studenti universitari di informatica ed elettronica, e formazione uno a uno per professionisti che vogliono costruire con l’AI.',
       ],
       facts: [
         { label: 'Lingue', value: 'Italiano, inglese, spagnolo' },
@@ -334,6 +341,7 @@ export const copy: Record<Lang, Copy> = {
       errMessage: 'Due righe?',
     },
     footer: 'Da remoto, orari USA',
+    vat: 'P.IVA 04882190277',
   },
 
   es: {
@@ -349,7 +357,7 @@ export const copy: Record<Lang, Copy> = {
       d10sLineMobile: ['Habla o escribe a ', ', mi agente de voz.'],
       cats: ['Trabajo para clientes', 'Productos propios', 'IA y voz'],
       cueTop: 'Desliza',
-      cue: 'Escucha una llamada real',
+      cue: 'Mira el trabajo',
     },
     call: {
       quote: '«El jueves dentro de dos semanas, no este.»',
@@ -380,7 +388,7 @@ export const copy: Record<Lang, Copy> = {
           lead: 'Aplicaciones web y plataformas construidas para clientes.',
           cards: [
             { id: 'beat-store', title: 'Beat Store', text: 'La tienda online de un productor, construida con una diseñadora UI/UX desde su archivo Figma.' },
-            { id: 'bijoux', title: 'Bijoux', text: 'La cartelera de autor de 74 salas en 10 ciudades.' },
+            { id: 'bijoux', title: 'Bijoux', text: 'La cartelera de autor de más de 190 salas en 23 ciudades.' },
           ],
           also: [{ id: 'alex-bartok', name: 'Alex Bartok Music' }, { id: 'grammelot', name: 'Grammelot' }],
         },
@@ -389,10 +397,10 @@ export const copy: Record<Lang, Copy> = {
           title: ['Productos', 'propios'],
           lead: 'Productos que construí y gestiono por mi cuenta.',
           cards: [
-            { id: 'parlando', title: 'Parlando', text: 'Un tutor de idiomas por voz para inglés y español, en beta.' },
             { id: 'filoconduttore', title: 'filoconduttore', text: 'Mis apuntes de clases en un sitio de estudio con más de 130 lecciones.' },
+            { id: 'shannon', title: 'Shannon', text: 'Un recorrido para quien no programa y quiere construir con IA.' },
           ],
-          also: [{ id: 'shannon', name: 'Shannon' }],
+          also: [{ id: 'parlando', name: 'Parlando' }],
         },
         {
           id: 'ai',
@@ -406,13 +414,15 @@ export const copy: Record<Lang, Copy> = {
         },
       ],
     },
-    agencies: { label: 'Formación', title: 'Formación uno a uno para construir con IA.', line: 'Para profesionales que no programan.' },
+    agencies: { label: 'Formación', title: 'Formación uno a uno para construir con IA.', line: 'Para profesionales que no programan.', free: 'La primera llamada es gratis.' },
     about: {
       title: 'Sobre mí',
-      lead: 'Me formé como ingeniero de audio, y la voz es el área a la que siempre vuelvo.',
+      lead: 'Soy desarrollador full-stack con formación en ingeniería de audio.',
       body: [
-        'Estudié Music and Acoustic Engineering en el Politecnico di Milano y luego trabajé en modelos generativos y análisis musical en Anecoica Studio, en Berlín. En los últimos dos años he construido productos de IA end-to-end: agentes telefónicos, automatizaciones y webs para clientes.',
-        'Probar un agente de voz a mano significaba hacer llamadas después de cada cambio. Así que construí un tester que llama él al agente y compara lo que dijo con la base de datos. También enseño: más de 30 estudiantes universitarios de informática y electrónica.',
+        'Estudié Music and Acoustic Engineering en el Politecnico di Milano y luego trabajé en modelos generativos y análisis musical en Anecoica Studio, en Berlín.',
+        'Desde 2026 construyo aplicaciones web y plataformas para clientes: la tienda online de un productor, la web de un músico con un área de clientes de pago y una plataforma para la cartelera de las salas de autor.',
+        'También construyo y gestiono productos propios, y añado funciones de IA donde resuelven un problema: agentes de voz, agentes que responden sobre los datos de una empresa y automatizaciones.',
+        'También enseño: más de 30 estudiantes universitarios de informática y electrónica, y formación uno a uno para profesionales que quieren construir con IA.',
       ],
       facts: [
         { label: 'Idiomas', value: 'Italiano, inglés, español' },
@@ -442,6 +452,7 @@ export const copy: Record<Lang, Copy> = {
       errMessage: '¿Dos líneas?',
     },
     footer: 'En remoto, horario de EE. UU.',
+    vat: 'NIF-IVA IT04882190277',
   },
 };
 

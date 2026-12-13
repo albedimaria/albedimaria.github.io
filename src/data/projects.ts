@@ -72,8 +72,8 @@ export const projects: Project[] = [
 
   // same commission as Bijoux, for the theatres of Milan
   { id: 'grammelot', links: [{ label: 'visit site', href: 'https://grammelot-one.vercel.app' }] },
-  // not public yet
-  { id: 'shannon', links: [] },
+  // preview address: the site has no domain of its own yet
+  { id: 'shannon', cover: '/images/shannon.webp', coverRatio: 1600 / 900, links: [{ label: 'visit site', href: 'https://sito-ai.ing-albertodimaria.workers.dev' }] },
 
   // more
   {
