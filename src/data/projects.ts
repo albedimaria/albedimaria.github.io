@@ -31,7 +31,7 @@ export const projects: Project[] = [
   // no public link: the tester runs in-house
   { id: 'collaudio', links: [] },
   // no public link: the APK is not distributed (every install burns real voice minutes)
-  { id: 'parlando', cover: '/images/parlando.webp', links: [] },
+  { id: 'parlando', cover: '/images/parlando.webp', coverRatio: 1600 / 1000, links: [] },
 
   // AI automations
   {
@@ -61,7 +61,7 @@ export const projects: Project[] = [
   },
   {
     id: 'filoconduttore',
-    cover: '/images/filoconduttore.webp',
+    cover: '/images/filoconduttore.webp', coverRatio: 1600 / 900,
     links: [{ label: 'visit site', href: 'https://filoconduttore.it' }],
   },
   {
@@ -69,6 +69,11 @@ export const projects: Project[] = [
     cover: '/images/bijoux.webp', coverRatio: 1600 / 900,
     links: [{ label: 'visit site', href: 'https://bijouxfilms.com' }],
   },
+
+  // same commission as Bijoux, for the theatres of Milan
+  { id: 'grammelot', links: [{ label: 'visit site', href: 'https://grammelot-one.vercel.app' }] },
+  // not public yet
+  { id: 'shannon', links: [] },
 
   // more
   {

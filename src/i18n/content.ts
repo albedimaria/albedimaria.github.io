@@ -43,7 +43,7 @@ export interface BlockCard {
 }
 
 export interface Block {
-  id: 'voice' | 'automations' | 'sites';
+  id: 'clients' | 'products' | 'ai';
   /** two lines, so the three titles share one rhythm */
   title: [string, string];
   lead: string;
@@ -122,16 +122,16 @@ interface Copy {
 export const copy: Record<Lang, Copy> = {
   en: {
     skip: 'Skip to content',
-    nav: { work: 'Work', agencies: 'For agencies', about: 'About', book: 'Book a call', menuOpen: 'Open menu', menuClose: 'Close menu', language: 'Change language' },
+    nav: { work: 'Work', agencies: 'Training', about: 'About', book: 'Book a call', menuOpen: 'Open menu', menuClose: 'Close menu', language: 'Change language' },
     hero: {
-      h1: ['I build AI products', 'end-to-end.'],
+      h1: ['I build full-stack apps', 'with AI features.'],
       d10sLine: ', my voice agent, will show you around the site.',
       ask: 'Talk or write to D10S',
       askLabel: 'Write to D10S',
       talk: 'Talk to D10S',
       sphere: 'Open D10S',
       d10sLineMobile: ['Talk or write to ', ', my voice agent.'],
-      cats: ['Voice agents', 'AI automations', 'Sites & platforms'],
+      cats: ['Client work', 'My products', 'AI & voice'],
       cueTop: 'Scroll',
       cue: 'Hear a real call',
     },
@@ -159,38 +159,38 @@ export const copy: Record<Lang, Copy> = {
       moreLabel: 'More:',
       items: [
         {
-          id: 'voice',
-          title: ['Voice', 'agents'],
-          lead: 'Phone agents that answer and call out, or voice inside your app.',
-          cards: [
-            { id: 'dance-voice-agent', title: 'Phone agent for a dance school', text: 'Recognises the caller, books, cancels and reschedules. Answers in 0.9 seconds.' },
-            { id: 'shy-order', title: 'Shy Order', text: 'Takes your booking in the browser, then phones the restaurant itself.' },
-          ],
-          also: [{ id: 'collaudio', name: 'Collaudio' }, { id: 'parlando', name: 'Parlando' }],
-        },
-        {
-          id: 'automations',
-          title: ['AI', 'automations'],
-          lead: 'Automations that close repetitive work.',
-          cards: [
-            { id: 'company-brain', title: 'Company Brain', text: 'An agent that answers questions on a company’s real data. Hackathon, Top 10 of 80+.' },
-            { id: 'zero-to-hubspot', title: 'Zero to HubSpot', text: '15 years of CRM data migrated in 35 seconds. National final, Top 25.' },
-          ],
-          also: [{ id: 'beat-agent', name: 'Beat Agent' }, { id: 'invoice-agent', name: 'Invoice Agent' }],
-        },
-        {
-          id: 'sites',
-          title: ['Sites &', 'platforms'],
-          lead: 'A new site from scratch, or an existing one updated and fixed.',
+          id: 'clients',
+          title: ['Client', 'work'],
+          lead: 'Web apps and platforms built for clients.',
           cards: [
             { id: 'beat-store', title: 'Beat Store', text: 'A producer’s online store, built with a UI/UX designer from her Figma file.' },
-            { id: 'alex-bartok', title: 'Alex Bartok Music', text: 'A musician’s broken website rebuilt from scratch, with a paid client area.' },
+            { id: 'bijoux', title: 'Bijoux', text: 'The arthouse listings of 74 cinemas in 10 cities.' },
           ],
-          also: [{ id: 'bijoux', name: 'Bijoux' }, { id: 'filoconduttore', name: 'filoconduttore' }],
+          also: [{ id: 'alex-bartok', name: 'Alex Bartok Music' }, { id: 'grammelot', name: 'Grammelot' }],
+        },
+        {
+          id: 'products',
+          title: ['My', 'products'],
+          lead: 'Products I built and run on my own.',
+          cards: [
+            { id: 'parlando', title: 'Parlando', text: 'A voice-first language tutor for English and Spanish, in beta.' },
+            { id: 'filoconduttore', title: 'filoconduttore', text: 'My tutoring notes as a study site with 130+ lessons.' },
+          ],
+          also: [{ id: 'shannon', name: 'Shannon' }],
+        },
+        {
+          id: 'ai',
+          title: ['AI &', 'voice'],
+          lead: 'Voice agents and agents that answer on a company’s own data.',
+          cards: [
+            { id: 'dance-voice-agent', title: 'Phone agent for a dance school', text: 'Recognises the caller, books, cancels and reschedules. Answers in 0.9 seconds.' },
+            { id: 'company-brain', title: 'Company Brain', text: 'An agent that answers questions on a company’s real data. Hackathon, Top 10 of 80+.' },
+          ],
+          also: [{ id: 'shy-order', name: 'Shy Order' }, { id: 'collaudio', name: 'Collaudio' }, { id: 'zero-to-hubspot', name: 'Zero to HubSpot' }, { id: 'beat-agent', name: 'Beat Agent' }, { id: 'invoice-agent', name: 'Invoice Agent' }],
         },
       ],
     },
-    agencies: { label: 'For agencies', title: 'Voice agents for agencies.', line: 'Tested by automated calls, verified by hand.' },
+    agencies: { label: 'Training', title: 'One-to-one training on building with AI.', line: 'For professionals who do not program.' },
     about: {
       title: 'About',
       lead: 'I trained as an audio engineer, and voice is the area I keep coming back to.',
@@ -230,16 +230,16 @@ export const copy: Record<Lang, Copy> = {
 
   it: {
     skip: 'Vai al contenuto',
-    nav: { work: 'Lavori', agencies: 'Per agenzie', about: 'Chi sono', book: 'Prenota una call', menuOpen: 'Apri il menu', menuClose: 'Chiudi il menu', language: 'Cambia lingua' },
+    nav: { work: 'Lavori', agencies: 'Formazione', about: 'Chi sono', book: 'Prenota una call', menuOpen: 'Apri il menu', menuClose: 'Chiudi il menu', language: 'Cambia lingua' },
     hero: {
-      h1: ['Costruisco prodotti AI', 'end-to-end.'],
+      h1: ['Costruisco app full-stack', 'con funzioni AI.'],
       d10sLine: ', il mio agente vocale, ti accompagna nel sito.',
       ask: 'Parla o scrivi a D10S',
       askLabel: 'Scrivi a D10S',
       talk: 'Parla con D10S',
       sphere: 'Apri D10S',
       d10sLineMobile: ['Parla o scrivi a ', ', il mio agente vocale.'],
-      cats: ['Voice agent', 'Automazioni AI', 'Siti e piattaforme'],
+      cats: ['Lavori per clienti', 'Prodotti miei', 'AI e voce'],
       cueTop: 'Scorri',
       cue: 'Ascolta una chiamata vera',
     },
@@ -267,38 +267,38 @@ export const copy: Record<Lang, Copy> = {
       moreLabel: 'Altro:',
       items: [
         {
-          id: 'voice',
-          title: ['Voice', 'agent'],
-          lead: 'Agenti telefonici che rispondono e chiamano, o la voce dentro la tua app.',
-          cards: [
-            { id: 'dance-voice-agent', title: 'Agente telefonico per una scuola di ballo', text: 'Riconosce chi chiama, prenota, cancella e sposta. Risponde in 0,9 secondi.' },
-            { id: 'shy-order', title: 'Shy Order', text: 'Prende la tua prenotazione nel browser, poi telefona lui al ristorante.' },
-          ],
-          also: [{ id: 'collaudio', name: 'Collaudio' }, { id: 'parlando', name: 'Parlando' }],
-        },
-        {
-          id: 'automations',
-          title: ['Automazioni', 'AI'],
-          lead: 'Automazioni che chiudono il lavoro ripetitivo.',
-          cards: [
-            { id: 'company-brain', title: 'Company Brain', text: 'Un agente che risponde sui dati veri di un’azienda. Hackathon, Top 10 su 80+.' },
-            { id: 'zero-to-hubspot', title: 'Zero to HubSpot', text: '15 anni di dati di un CRM migrati in 35 secondi. Finale nazionale, Top 25.' },
-          ],
-          also: [{ id: 'beat-agent', name: 'Beat Agent' }, { id: 'invoice-agent', name: 'Invoice Agent' }],
-        },
-        {
-          id: 'sites',
-          title: ['Siti e', 'piattaforme'],
-          lead: 'Un sito nuovo da zero, o uno esistente aggiornato e sistemato.',
+          id: 'clients',
+          title: ['Lavori', 'per clienti'],
+          lead: 'Web app e piattaforme costruite per clienti.',
           cards: [
             { id: 'beat-store', title: 'Beat Store', text: 'Lo store online di un producer, costruito con una UI/UX designer dal suo file Figma.' },
-            { id: 'alex-bartok', title: 'Alex Bartok Music', text: 'Il sito rotto di un musicista rifatto da zero, con un’area clienti a pagamento.' },
+            { id: 'bijoux', title: 'Bijoux', text: 'La programmazione d’essai di 74 sale in 10 città.' },
           ],
-          also: [{ id: 'bijoux', name: 'Bijoux' }, { id: 'filoconduttore', name: 'filoconduttore' }],
+          also: [{ id: 'alex-bartok', name: 'Alex Bartok Music' }, { id: 'grammelot', name: 'Grammelot' }],
+        },
+        {
+          id: 'products',
+          title: ['Prodotti', 'miei'],
+          lead: 'Prodotti che ho costruito e che gestisco da solo.',
+          cards: [
+            { id: 'parlando', title: 'Parlando', text: 'Un tutor di lingue a voce per inglese e spagnolo, in beta.' },
+            { id: 'filoconduttore', title: 'filoconduttore', text: 'I miei appunti di ripetizioni in un sito di studio con oltre 130 lezioni.' },
+          ],
+          also: [{ id: 'shannon', name: 'Shannon' }],
+        },
+        {
+          id: 'ai',
+          title: ['AI', 'e voce'],
+          lead: 'Voice agent e agenti che rispondono sui dati di un’azienda.',
+          cards: [
+            { id: 'dance-voice-agent', title: 'Agente telefonico per una scuola di ballo', text: 'Riconosce chi chiama, prenota, cancella e sposta. Risponde in 0,9 secondi.' },
+            { id: 'company-brain', title: 'Company Brain', text: 'Un agente che risponde sui dati veri di un’azienda. Hackathon, Top 10 su 80+.' },
+          ],
+          also: [{ id: 'shy-order', name: 'Shy Order' }, { id: 'collaudio', name: 'Collaudio' }, { id: 'zero-to-hubspot', name: 'Zero to HubSpot' }, { id: 'beat-agent', name: 'Beat Agent' }, { id: 'invoice-agent', name: 'Invoice Agent' }],
         },
       ],
     },
-    agencies: { label: 'Per agenzie', title: 'Voice agent per agenzie.', line: 'Testati con chiamate automatiche, verificati a mano.' },
+    agencies: { label: 'Formazione', title: 'Formazione uno a uno per costruire con l’AI.', line: 'Per professionisti che non programmano.' },
     about: {
       title: 'Chi sono',
       lead: 'Mi sono formato come ingegnere del suono, e la voce è l’area a cui torno sempre.',
@@ -338,16 +338,16 @@ export const copy: Record<Lang, Copy> = {
 
   es: {
     skip: 'Ir al contenido',
-    nav: { work: 'Trabajo', agencies: 'Para agencias', about: 'Sobre mí', book: 'Reserva una llamada', menuOpen: 'Abrir el menú', menuClose: 'Cerrar el menú', language: 'Cambiar idioma' },
+    nav: { work: 'Trabajo', agencies: 'Formación', about: 'Sobre mí', book: 'Reserva una llamada', menuOpen: 'Abrir el menú', menuClose: 'Cerrar el menú', language: 'Cambiar idioma' },
     hero: {
-      h1: ['Construyo productos de IA', 'end-to-end.'],
+      h1: ['Construyo apps full-stack', 'con funciones de IA.'],
       d10sLine: ', mi agente de voz, te enseña el sitio.',
       ask: 'Habla o escribe a D10S',
       askLabel: 'Escribe a D10S',
       talk: 'Habla con D10S',
       sphere: 'Abrir D10S',
       d10sLineMobile: ['Habla o escribe a ', ', mi agente de voz.'],
-      cats: ['Agentes de voz', 'Automatizaciones con IA', 'Webs y plataformas'],
+      cats: ['Trabajo para clientes', 'Productos propios', 'IA y voz'],
       cueTop: 'Desliza',
       cue: 'Escucha una llamada real',
     },
@@ -375,38 +375,38 @@ export const copy: Record<Lang, Copy> = {
       moreLabel: 'Más:',
       items: [
         {
-          id: 'voice',
-          title: ['Agentes', 'de voz'],
-          lead: 'Agentes telefónicos que responden y llaman, o voz dentro de tu app.',
-          cards: [
-            { id: 'dance-voice-agent', title: 'Agente telefónico para una escuela de baile', text: 'Reconoce a quien llama, reserva, cancela y cambia. Responde en 0,9 segundos.' },
-            { id: 'shy-order', title: 'Shy Order', text: 'Toma tu reserva en el navegador y luego llama él al restaurante.' },
-          ],
-          also: [{ id: 'collaudio', name: 'Collaudio' }, { id: 'parlando', name: 'Parlando' }],
-        },
-        {
-          id: 'automations',
-          title: ['Automatizaciones', 'con IA'],
-          lead: 'Automatizaciones que cierran el trabajo repetitivo.',
-          cards: [
-            { id: 'company-brain', title: 'Company Brain', text: 'Un agente que responde sobre los datos reales de una empresa. Hackathon, Top 10 de 80+.' },
-            { id: 'zero-to-hubspot', title: 'Zero to HubSpot', text: '15 años de datos de un CRM migrados en 35 segundos. Final nacional, Top 25.' },
-          ],
-          also: [{ id: 'beat-agent', name: 'Beat Agent' }, { id: 'invoice-agent', name: 'Invoice Agent' }],
-        },
-        {
-          id: 'sites',
-          title: ['Webs y', 'plataformas'],
-          lead: 'Una web nueva desde cero, o una existente actualizada y arreglada.',
+          id: 'clients',
+          title: ['Trabajo', 'para clientes'],
+          lead: 'Aplicaciones web y plataformas construidas para clientes.',
           cards: [
             { id: 'beat-store', title: 'Beat Store', text: 'La tienda online de un productor, construida con una diseñadora UI/UX desde su archivo Figma.' },
-            { id: 'alex-bartok', title: 'Alex Bartok Music', text: 'La web rota de un músico rehecha desde cero, con un área de clientes de pago.' },
+            { id: 'bijoux', title: 'Bijoux', text: 'La cartelera de autor de 74 salas en 10 ciudades.' },
           ],
-          also: [{ id: 'bijoux', name: 'Bijoux' }, { id: 'filoconduttore', name: 'filoconduttore' }],
+          also: [{ id: 'alex-bartok', name: 'Alex Bartok Music' }, { id: 'grammelot', name: 'Grammelot' }],
+        },
+        {
+          id: 'products',
+          title: ['Productos', 'propios'],
+          lead: 'Productos que construí y gestiono por mi cuenta.',
+          cards: [
+            { id: 'parlando', title: 'Parlando', text: 'Un tutor de idiomas por voz para inglés y español, en beta.' },
+            { id: 'filoconduttore', title: 'filoconduttore', text: 'Mis apuntes de clases en un sitio de estudio con más de 130 lecciones.' },
+          ],
+          also: [{ id: 'shannon', name: 'Shannon' }],
+        },
+        {
+          id: 'ai',
+          title: ['IA', 'y voz'],
+          lead: 'Agentes de voz y agentes que responden sobre los datos de una empresa.',
+          cards: [
+            { id: 'dance-voice-agent', title: 'Agente telefónico para una escuela de baile', text: 'Reconoce a quien llama, reserva, cancela y cambia. Responde en 0,9 segundos.' },
+            { id: 'company-brain', title: 'Company Brain', text: 'Un agente que responde sobre los datos reales de una empresa. Hackathon, Top 10 de 80+.' },
+          ],
+          also: [{ id: 'shy-order', name: 'Shy Order' }, { id: 'collaudio', name: 'Collaudio' }, { id: 'zero-to-hubspot', name: 'Zero to HubSpot' }, { id: 'beat-agent', name: 'Beat Agent' }, { id: 'invoice-agent', name: 'Invoice Agent' }],
         },
       ],
     },
-    agencies: { label: 'Para agencias', title: 'Agentes de voz para agencias.', line: 'Probados con llamadas automáticas, verificados a mano.' },
+    agencies: { label: 'Formación', title: 'Formación uno a uno para construir con IA.', line: 'Para profesionales que no programan.' },
     about: {
       title: 'Sobre mí',
       lead: 'Me formé como ingeniero de audio, y la voz es el área a la que siempre vuelvo.',

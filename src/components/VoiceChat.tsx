@@ -139,7 +139,7 @@ function Panel({
       work: 'work', projects: 'work', portfolio: 'work',
       services: 'work', service: 'work',
       call: 'call', demo: 'call', proof: 'call',
-      agencies: 'agencies', agency: 'agencies',
+      training: 'training', agencies: 'training', agency: 'training',
       about: 'about', bio: 'about',
       experience: 'about', training: 'about', background: 'about',
       contact: 'contact', email: 'contact',
@@ -147,7 +147,7 @@ function Panel({
     };
     const id = map[(p?.section ?? '').trim().toLowerCase()];
     const el = id ? document.getElementById(id) : null;
-    if (!el) return `unknown section: ${p?.section}. valid: work, call, agencies, about, contact, top`;
+    if (!el) return `unknown section: ${p?.section}. valid: work, call, training, about, contact, top`;
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return `navigated to ${id}`;
   });

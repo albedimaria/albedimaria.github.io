@@ -8,7 +8,9 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang].hero;
 const book = copy[lang].nav.book;
-const catHref = ['#voice', '#automations', '#sites'];
+const catHref = ['#clients', '#products', '#ai'];
+// the first line of the title is longer in Italian and Spanish: scaled so it still fits two columns
+const h1k: Record<Lang, number> = { en: 1, it: 0.85, es: 0.82 };
 ---
 
 <!-- Hero: one sentence, one button, and D10S as the object of the screen. The
@@ -30,7 +32,7 @@ const catHref = ['#voice', '#automations', '#sites'];
 
   <div class="wrap relative z-10 grid flex-1 content-center gap-y-10 py-10 lg:grid-cols-3 lg:items-center lg:gap-x-12 lg:py-12">
     <div class="flex flex-col gap-7 lg:col-span-2 lg:gap-10">
-      <h1 class="font-display text-[clamp(44px,13vw,56px)] font-[550] leading-[0.98] tracking-[-0.015em] text-bone lg:text-[clamp(64px,6.66vw,96px)]">
+      <h1 class="font-display text-[clamp(44px,13vw,56px)] font-[550] leading-[0.98] tracking-[-0.015em] text-bone lg:text-[calc(clamp(64px,6.66vw,96px)*var(--h1k,1))]" style={`--h1k:${h1k[lang]}`}>
         <span class="hero-h1-line">{t.h1[0]}</span> <span class="hero-h1-line">{t.h1[1]}</span>
       </h1>
       <a href={BOOK_URL} class="btn-primary btn-lg w-full lg:w-auto lg:self-start">{book}</a>
