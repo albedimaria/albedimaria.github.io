@@ -342,18 +342,19 @@ html [data-mascot].is-blink .meye { transform: scaleY(0.08); }
   .call-row.is-tool > span:first-child { display: block; }
 }
 
-/* On a phone the whole call is two and a half screens of transcript: it starts
-   clipped, with a button (or the play button) to open it. Only when scripts
-   run: without them nothing could open it again. */
+/* The whole call is three screens of transcript: it starts clipped (as tall
+   as the column beside it on a wide screen), follows the line being spoken
+   while it plays, and opens whole with a button. Only when scripts run:
+   without them nothing could open it again. */
 .call-more { display: none; }
-@media (max-width: 767px) {
-  .js .call-clip:not(.is-open) {
-    max-height: 560px; overflow: hidden;
-    -webkit-mask-image: linear-gradient(#000 70%, transparent);
-    mask-image: linear-gradient(#000 70%, transparent);
-  }
-  .js .call-more { display: inline-flex; width: 100%; margin-top: 12px; }
+.call-clip { position: relative; }
+.js .call-clip:not(.is-open) {
+  max-height: var(--clip-h, 560px); overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
 }
+.js .call-more { display: inline-flex; margin-top: 12px; }
+@media (max-width: 767px) { .js .call-more { width: 100%; } }
 
 /* ============================================================
    Three blocks: service + work. Native exclusive accordion.

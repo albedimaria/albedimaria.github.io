@@ -18,7 +18,7 @@ const dec = (n: number, digits: number) => {
      its numbers are the picture. -->
 <section id="call" class="call bg-ink-2">
   <div class="wrap grid gap-y-12 py-16 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:gap-x-24 lg:py-24">
-    <div class="flex flex-col gap-7 lg:sticky lg:top-[108px] lg:self-start">
+    <div class="flex flex-col gap-7 lg:self-start" data-call-left>
       <h2 class="font-display text-[clamp(34px,9vw,50px)] font-[550] leading-[1.04] tracking-[-0.01em] text-bone">{t.quote}</h2>
       <p class="text-[18px] leading-[1.5] text-text-muted">{t.line}</p>
 
@@ -117,12 +117,38 @@ const dec = (n: number, digits: number) => {
         rates.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       })
     );
-    // on a phone the transcript starts clipped: the button, or pressing play, opens it
+    // The transcript starts clipped: on a wide screen as tall as the column
+    // beside it, on a phone to a fixed height. It never takes the visitor's
+    // scroll: while the call plays it follows the line being spoken by itself,
+    // and the button opens it whole.
     const clip = document.querySelector<HTMLElement>('[data-call-clip]');
     const more = document.querySelector<HTMLElement>('[data-call-more]');
-    const openClip = () => { clip?.classList.add('is-open'); more?.remove(); };
-    more?.addEventListener('click', openClip);
-    audio.addEventListener('play', openClip);
+    const left = document.querySelector<HTMLElement>('[data-call-left]');
+    const fit = () => {
+      if (!clip || !left) return;
+      const wide = matchMedia('(min-width: 1024px)').matches;
+      clip.style.setProperty('--clip-h', wide ? `${Math.round(left.getBoundingClientRect().height)}px` : '560px');
+    };
+    fit();
+    addEventListener('resize', fit, { passive: true });
+    document.fonts?.ready.then(fit);
+    more?.addEventListener('click', () => {
+      clip?.classList.add('is-open');
+      clip?.scrollTo({ top: 0 });
+      more.remove();
+    });
+    let lastLive = -1;
+    const follow = () => {
+      if (!clip || clip.classList.contains('is-open')) return;
+      const i = rows.findIndex((r) => r.classList.contains('is-live'));
+      if (i === lastLive || i < 0) return;
+      lastLive = i;
+      const row = rows[i];
+      // the clip is positioned, so offsetTop is already measured from its top
+      const top = row.offsetTop - clip.clientHeight * 0.3;
+      clip.scrollTo({ top: Math.max(0, top), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    audio.addEventListener('timeupdate', follow);
 
     // a row is a shortcut to its own second of the call
     rows.forEach((r) =>
